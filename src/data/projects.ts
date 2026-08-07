@@ -28,10 +28,18 @@ export type Project = {
   /** Describes the image for screen readers. */
   imageAlt: string;
   /**
+   * Optional silent demo video (an MP4 in public/projects/). When set, the
+   * project's detail page autoplays it on loop in place of the large image.
+   * The card still uses `image` as its thumbnail.
+   */
+  video?: string;
+  /**
    * Where the live app lives. Leave this field out entirely and the
    * button shows "Coming Soon!" instead of a link.
    */
   liveUrl?: string;
+  /** Optional custom label for the live button, e.g. "Watch Demo". */
+  liveLabel?: string;
   /** Leave this field out to hide the GitHub link (e.g. private company code). */
   githubUrl?: string;
   technologies: string[];
@@ -47,6 +55,100 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "retinaready",
+    title: "RetinaReady",
+    tagline:
+      "A fully offline retinal-imaging assistant that catches ungradable fundus photos before the patient leaves, and helps clinicians prioritize review.",
+    image: "/projects/retinaready.png",
+    imageAlt:
+      "RetinaReady web interface showing a captured fundus photograph beside the quality and review-priority workflow result",
+    video: "/projects/retinaready.mp4",
+    liveUrl: "https://youtu.be/3A94oyU019Q",
+    liveLabel: "Watch Demo",
+    githubUrl: "https://github.com/inevident/RetinaReady",
+    technologies: ["Python", "Gemma", "LoRA", "llama.cpp", "JavaScript"],
+    details: {
+      overview:
+        "RetinaReady is a fully offline, on-device retinal imaging assistant. It evaluates fundus photographs the moment they're captured, flagging unusable images for a retake while the patient is still in the room, and then helps clinicians prioritize which images to review first. Everything runs locally: no cloud APIs, no patient data ever leaving the machine. It's a research demonstration, not a clinically validated medical device.",
+      problem:
+        "More than 37 million Americans with diabetes need annual diabetic retinopathy screening, yet roughly 10% of fundus photographs turn out ungradable — an estimated 4 million failed captures a year. Those failures are usually discovered hours or days later, after the patient has already left, forcing repeat appointments, delaying diagnosis, and wasting an estimated $480 million annually. Worse, patients with ungradable images are disproportionately likely to have underlying pathology, making the delays especially harmful.",
+      // TODO: adjust this to describe your specific part of the project.
+      role:
+        "Developer on a three-person research team, working across the capture workflow and the on-device inference pipeline.",
+      process:
+        "We deliberately split the system into two stages instead of building one unsafe 'AI diagnosis'. Stage one is a compact 33 MB Gemma-based vision model that checks technical quality — blur, illumination, glare, retinal coverage, framing — and returns READY, LIMITED, or RETAKE. Only READY images reach stage two, RetinaPriority: a Gemma model with a rank-16 LoRA adapter fine-tuned on the DeepDRiD dataset that routes images to routine or priority review, or abstains as uncertain. Everything runs locally through llama.cpp, and if any part of the pipeline can't be verified, the workflow fails closed instead of guessing.",
+      features: [
+        "Immediate quality feedback at capture time — unusable photos get a retake recommendation while the patient is still present",
+        "Fully on-device inference: no cloud connectivity, no per-image costs, and no retinal images sent to third-party services",
+        "Two-stage workflow separating technical image quality (READY / LIMITED / RETAKE) from review prioritization (ROUTINE / PRIORITY / UNCERTAIN)",
+        "Live capture with a stability gate: five steady frames freeze a single JPEG, so only one still image is ever analyzed — video never leaves the browser",
+        "Fail-closed design: if the model, LoRA adapter, image, or output format can't be verified, the system returns UNCERTAIN and defers to a human",
+      ],
+      challenges: [
+        {
+          challenge:
+            "Finding high-quality, openly licensed retinal imaging datasets that were compliant for research use.",
+          solution:
+            "Built the prototype on the public DeepDRiD fundus dataset and scoped the system to retrospective conventional central-field color fundus photography.",
+        },
+        {
+          challenge:
+            "Combining image quality and clinical judgment in one model would have produced an unsafe 'AI diagnosis'.",
+          solution:
+            "Separated the pipeline into a quality gate and a review-priority stage with structured, workflow-routing outputs — labels that route work to clinicians rather than diagnose disease, with every result requiring clinician review.",
+        },
+        {
+          challenge:
+            "Running the full workflow offline without making it painfully slow.",
+          solution:
+            "Put a compact 33 MB quality model first so the larger review-priority model only ever runs on images worth reviewing, keeping the whole llama.cpp pipeline responsive on ordinary hardware.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "fidelity-mobile",
+    title: "Fidelity Mobile App",
+    tagline:
+      "Fidelity's iOS investing app. During my internship I rebuilt the mobile interface in SwiftUI so it feels at home in the iOS ecosystem.",
+    image: "/projects/fidelity-mobile.png",
+    imageAlt:
+      "Two iPhones showing the Fidelity app's planning and markets screens, with the Fidelity logo",
+    liveUrl: "https://www.fidelity.com/mobile/overview",
+    // No githubUrl — the code is private to the company.
+    technologies: ["Swift", "SwiftUI", "iOS", "Xcode"],
+    details: {
+      overview:
+        "An internship project at Fidelity Investments: rebuilding the mobile app's interface in SwiftUI. The app covers markets, portfolio value, and financial planning, screens millions of customers rely on daily. (The code is private to the company, so there's no public repository for this one.)",
+      problem:
+        "The previous UI had grown clunky, it didn't look or behave like a modern iOS app, and the interface patterns fought the platform instead of working with it. The goal was to make the app fit naturally into the iOS ecosystem: native navigation, typography, and interactions that feel immediately familiar to iPhone users.",
+      role:
+        "Software engineering intern on the iOS team. I redesigned and rebuilt the interface myself, end to end, using Swift and SwiftUI.",
+      process:
+        "I started by auditing the existing screens against Apple's Human Interface Guidelines to catalogue where the old UI fought the platform. Then I rebuilt the interface in SwiftUI, replacing custom one-off controls with native components, adopting standard iOS navigation patterns, and using SwiftUI's declarative layout to keep screens consistent, iterating with feedback from the team along the way.",
+      features: [
+        "Portfolio view with account value, daily change, and an interactive performance chart",
+        "Markets overview with live index summaries (S&P 500, DOW, NASDAQ)",
+        "Planning screens for net worth, savings goals, and retirement tracking",
+        "Native iOS look and feel: standard navigation, system typography, and platform-consistent interactions",
+      ],
+      challenges: [
+        {
+          challenge:
+            "Rebuilding a large, established app's interface without losing functionality customers depend on.",
+          solution:
+            "Worked screen by screen, treating the existing app as the functional spec: every feature was preserved while the presentation layer was rebuilt cleanly in SwiftUI.",
+        },
+        {
+          challenge:
+            "Making a dense financial product feel simple and native on a phone.",
+          solution:
+            "Leaned on iOS conventions instead of custom chrome, standard lists, headers, and charts, so complex information reads clearly and the app behaves the way iPhone users already expect.",
+        },
+      ],
+    },
+  },
   {
     slug: "artist-website",
     title: "Personal Artist Website",
@@ -106,7 +208,7 @@ export const projects: Project[] = [
       problem:
         "Forgetting medication is dangerous. Around 50% of elderly patients don't take their medications as prescribed, and medication non-adherence is linked to over 125,000 deaths every year. Dementia patients struggle to remember what to take, when to take it, and whether they already have, and caregivers can't always be present. Patients need a system that works for them.",
       role:
-        "Developer and designer on the five-person team (with Ramya Yerramilli, Becky Berg, Rahul Nayanegali, and Jeffrey Lin). I worked on the patient-facing experience, from the initial wireframes through building the React Native prototype.",
+        "Developer and designer on the five-person hackathon team. I worked on the patient-facing experience, from the initial wireframes through building the React Native prototype.",
       process:
         "We started from three design principles: radical simplification (high contrast, large text, one primary action per screen, no hidden menus), cognitive assistance (no animations, a permanent clock and orienting headers to reduce confusion), and safety & familiarity (a photo-based interface with curated content only). From there we wireframed the full journey, a nurse pre-configures the account, the patient receives a physical kit with a QR code, and scanning it sets the app up automatically, then built a working React Native prototype of the daily medication flow.",
       features: [
@@ -135,48 +237,6 @@ export const projects: Project[] = [
             "Caregivers needed adherence records without burdening anyone with manual logging.",
           solution:
             "Every checkbox tap is recorded with a timestamp in the background, so healthcare providers can review missed doses and patterns of concern remotely, no record-keeping asked of patients or caregivers.",
-        },
-      ],
-    },
-  },
-  {
-    slug: "fidelity-mobile",
-    title: "Fidelity Mobile App",
-    tagline:
-      "Fidelity's iOS investing app. During my internship I rebuilt the mobile interface in SwiftUI so it feels at home in the iOS ecosystem.",
-    image: "/projects/fidelity-mobile.png",
-    imageAlt:
-      "Two iPhones showing the Fidelity app's planning and markets screens, with the Fidelity logo",
-    liveUrl: "https://www.fidelity.com/mobile/overview",
-    // No githubUrl — the code is private to the company.
-    technologies: ["Swift", "SwiftUI", "iOS", "Xcode"],
-    details: {
-      overview:
-        "An internship project at Fidelity Investments: rebuilding the mobile app's interface in SwiftUI. The app covers markets, portfolio value, and financial planning, screens millions of customers rely on daily. (The code is private to the company, so there's no public repository for this one.)",
-      problem:
-        "The previous UI had grown clunky, it didn't look or behave like a modern iOS app, and the interface patterns fought the platform instead of working with it. The goal was to make the app fit naturally into the iOS ecosystem: native navigation, typography, and interactions that feel immediately familiar to iPhone users.",
-      role:
-        "Software engineering intern on the iOS team. I redesigned and rebuilt the interface myself, end to end, using Swift and SwiftUI.",
-      process:
-        "I started by auditing the existing screens against Apple's Human Interface Guidelines to catalogue where the old UI fought the platform. Then I rebuilt the interface in SwiftUI, replacing custom one-off controls with native components, adopting standard iOS navigation patterns, and using SwiftUI's declarative layout to keep screens consistent, iterating with feedback from the team along the way.",
-      features: [
-        "Portfolio view with account value, daily change, and an interactive performance chart",
-        "Markets overview with live index summaries (S&P 500, DOW, NASDAQ)",
-        "Planning screens for net worth, savings goals, and retirement tracking",
-        "Native iOS look and feel: standard navigation, system typography, and platform-consistent interactions",
-      ],
-      challenges: [
-        {
-          challenge:
-            "Rebuilding a large, established app's interface without losing functionality customers depend on.",
-          solution:
-            "Worked screen by screen, treating the existing app as the functional spec: every feature was preserved while the presentation layer was rebuilt cleanly in SwiftUI.",
-        },
-        {
-          challenge:
-            "Making a dense financial product feel simple and native on a phone.",
-          solution:
-            "Leaned on iOS conventions instead of custom chrome, standard lists, headers, and charts, so complex information reads clearly and the app behaves the way iPhone users already expect.",
         },
       ],
     },

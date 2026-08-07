@@ -53,7 +53,7 @@ export default async function ProjectPage({ params }: PageParams) {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {project.liveUrl ? (
               <LinkButton href={project.liveUrl} external>
-                View Live App
+                {project.liveLabel ?? "View Live App"}
                 <ExternalLinkIcon className="size-3.5" />
               </LinkButton>
             ) : (
@@ -71,14 +71,27 @@ export default async function ProjectPage({ params }: PageParams) {
         </header>
 
         <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 shadow-sm">
-          <Image
-            src={project.image}
-            alt={project.imageAlt}
-            fill
-            priority
-            sizes="(min-width: 1024px) 1024px, 100vw"
-            className="object-cover"
-          />
+          {project.video ? (
+            <video
+              src={project.video}
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster={project.image}
+              aria-label={project.imageAlt}
+              className="absolute inset-0 size-full object-cover"
+            />
+          ) : (
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              fill
+              priority
+              sizes="(min-width: 1024px) 1024px, 100vw"
+              className="object-cover"
+            />
+          )}
         </div>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_280px]">
@@ -175,7 +188,7 @@ export default async function ProjectPage({ params }: PageParams) {
                       className="inline-flex items-center gap-2 font-medium text-zinc-700 transition-colors hover:text-zinc-900"
                     >
                       <ExternalLinkIcon className="size-4 text-zinc-500" />
-                      Live application
+                      {project.liveLabel ?? "Live application"}
                     </a>
                   ) : (
                     <span className="inline-flex items-center gap-2 font-medium text-zinc-500">

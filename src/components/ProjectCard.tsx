@@ -48,7 +48,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
           {project.liveUrl ? (
             <LinkButton href={project.liveUrl} external>
-              View Live App
+              {project.liveLabel ?? "View Live App"}
               <ExternalLinkIcon className="size-3.5" />
             </LinkButton>
           ) : (
