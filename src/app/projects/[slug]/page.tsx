@@ -12,7 +12,10 @@ import { ArrowLeftIcon, ExternalLinkIcon, GitHubIcon } from "@/components/icons"
 type PageParams = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  // "meddementia" has its own dedicated page at app/projects/meddementia/page.tsx
+  return projects
+    .filter((project) => project.slug !== "meddementia")
+    .map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: PageParams): Promise<Metadata> {
@@ -26,6 +29,8 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
 
 export default async function ProjectPage({ params }: PageParams) {
   const { slug } = await params;
+  // "meddementia" is served by its own dedicated page (app/projects/meddementia/page.tsx).
+  if (slug === "meddementia") notFound();
   const project = getProject(slug);
   if (!project) notFound();
 
@@ -80,7 +85,7 @@ export default async function ProjectPage({ params }: PageParams) {
               playsInline
               poster={project.image}
               aria-label={project.imageAlt}
-              className="absolute inset-0 size-full object-cover"
+              className="absolute inset-0 size-full object-contain"
             />
           ) : (
             <Image

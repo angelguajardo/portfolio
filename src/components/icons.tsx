@@ -77,6 +77,23 @@ export function ArrowDownIcon({ className = "size-4" }: IconProps) {
   );
 }
 
+export function CheckIcon({ className = "size-4" }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  );
+}
+
 export function ArrowLeftIcon({ className = "size-4" }: IconProps) {
   return (
     <svg

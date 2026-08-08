@@ -195,29 +195,30 @@ export const projects: Project[] = [
     slug: "meddementia",
     title: "MedDementia",
     tagline:
-      "A simple, compassionate app that helps dementia patients and elderly users stay on track with their medications, safely and independently.",
+      "A simple, compassionate app that helps adults living with Alzheimer's and other dementias take their medications safely and independently.",
     image: "/projects/meddementia.png",
     imageAlt:
       "MedDementia 'Daily Experience' overview: a phone showing the medication check-in screen with a personalized greeting, pill photo, and large checkbox",
+    video: "/projects/meddementia.mp4",
     // No liveUrl yet — the button shows "Coming Soon!" until you add one.
     githubUrl: "https://github.com/rahulnayanegali/med-d-ementia-hackathon",
     technologies: ["React Native", "Expo", "TypeScript", "React Navigation"],
     details: {
       overview:
-        "MedDementia (styled 'Medementia') is a medication-tracking app for dementia care, built by a five-person hackathon team. Every screen is designed around one moment: a patient looks at their phone, sees a personalized greeting, a photo of the pill they need to take, and one large checkbox to tap when it's done, with a help button that connects them directly to their healthcare provider.",
+        "MedDementia is a medication-support app for adults living with Alzheimer's disease and other forms of dementia. For them, remembering medication is one of the hardest parts of the day, so the app turns it into one gentle question at a time: a warm personalized greeting, a photo of the pill, and two large buttons, Yes or No, with the caregivers who matter kept in the loop.",
       problem:
-        "Forgetting medication is dangerous. Around 50% of elderly patients don't take their medications as prescribed, and medication non-adherence is linked to over 125,000 deaths every year. Dementia patients struggle to remember what to take, when to take it, and whether they already have, and caregivers can't always be present. Patients need a system that works for them.",
+        "Forgetting medication is dangerous. Around 50% of elderly patients don't take their medications as prescribed, and medication non-adherence is linked to over 125,000 deaths every year. Dementia gradually takes away the very skills medication routines depend on: remembering what to take, when to take it, and whether it's already been taken. Missed doses lead to health complications, hospitalizations, and lost independence, and caregivers can't always be there.",
       role:
         "Developer and designer on the five-person hackathon team. I worked on the patient-facing experience, from the initial wireframes through building the React Native prototype.",
       process:
-        "We started from three design principles: radical simplification (high contrast, large text, one primary action per screen, no hidden menus), cognitive assistance (no animations, a permanent clock and orienting headers to reduce confusion), and safety & familiarity (a photo-based interface with curated content only). From there we wireframed the full journey, a nurse pre-configures the account, the patient receives a physical kit with a QR code, and scanning it sets the app up automatically, then built a working React Native prototype of the daily medication flow.",
+        "MedDementia isn't a general reminder app with the volume turned up; every decision starts from what people living with dementia, and the people caring for them, actually need. We started from three design principles: radical simplification (high contrast, large text, one primary action per screen, no hidden menus), cognitive assistance (no animations, a permanent date and orienting headers to reduce confusion), and safety & familiarity (photo-based recognition of each pill). From there we built the daily flow: a welcome check-in, one medication at a time with a simple yes or no, a today view with the week's progress, and an add-medication flow where caregivers describe pills by shape and color.",
       features: [
-        "QR-code setup kit: a care provider scans a pre-loaded code and the account and medication schedule configure automatically",
-        "Personalized greeting ('Welcome Sally!') with a permanent clock and date for orientation",
-        "Clear medication prompts with a photo of each pill, what it's for, and expiration tracking",
-        "One large checkbox to confirm a dose, every tap is logged with a timestamp, building an adherence history providers can review remotely",
-        "One-tap 'Call for Help' button that connects directly to a healthcare professional",
-        "Check-in prompts with large YES/NO buttons and a 'Thank you!' screen for reassurance",
+        "Simplified reminders: one question about one medication at a time, with a photo of the pill and two large Yes / No buttons",
+        "Reduced confusion: every screen shows the day and date, uses large high-contrast text, and offers a single primary action, with no hidden menus or gestures",
+        "Caregiver support: every check-in is recorded automatically with a timestamp, building an adherence history caregivers and providers can review",
+        "Caregivers add medications by shape and color, so pills are recognized on sight",
+        "Today view with every dose checked off and the week's progress at a glance",
+        "One-tap connection to a trusted caregiver or healthcare professional when something feels wrong",
       ],
       challenges: [
         {
